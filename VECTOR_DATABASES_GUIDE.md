@@ -334,7 +334,7 @@ their magnitude (length). It ranges from `-1` (opposite meaning) to `1`
 **Formula:**
 
 ```
-cosine_similarity(A, B) = (A · B) / (‖A‖ × ‖B‖)
+cosine_similarity(A, B) = (A · B) / (‖A‖ x ‖B‖)
 ```
 
 Where `A · B` is the dot product and `‖A‖` is the magnitude (Euclidean
@@ -366,7 +366,7 @@ longer vectors tend to produce larger dot products.
 **Formula:**
 
 ```
-dot_product(A, B) = Σ (A_i × B_i)
+dot_product(A, B) = Σ (A_i x B_i)
 ```
 
 ```python

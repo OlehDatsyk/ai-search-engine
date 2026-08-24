@@ -1,6 +1,6 @@
 /* ==========================================================================
-   AI Search Engine — Stylesheet
-   Design concept: "vector space console" — a dark instrument panel where
+   AI Search Engine - Stylesheet
+   Design concept: "vector space console" - a dark instrument panel where
    the two accent colors (amber / cyan) stand in for the two axes of an
    embedding space. Every proximity score is rendered as a short axis
    with a plotted point, echoing that idea throughout the UI.
@@ -310,7 +310,7 @@ button:focus-visible {
 
 .result-text { font-size: 14px; line-height: 1.55; color: var(--text); }
 
-/* the "vector axis" score visual — the signature motif */
+/* the "vector axis" score visual - the signature motif */
 .score-axis {
   display: flex;
   align-items: center;

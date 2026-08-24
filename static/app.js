@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AI Search Engine — Frontend logic
+   AI Search Engine - Frontend logic
    Vanilla JS, no build step. Talks to the FastAPI backend under /api/*.
    ========================================================================== */
 
@@ -77,10 +77,10 @@ searchForm.addEventListener("submit", async (e) => {
   const submitBtn = searchForm.querySelector("button[type=submit]");
 
   submitBtn.disabled = true;
-  submitBtn.textContent = "Searching…";
+  submitBtn.textContent = "Searching...";
   searchMeta.textContent = "";
   answerCard.hidden = true;
-  resultsList.innerHTML = `<div class="empty-state">Embedding query and searching ${provider}…</div>`;
+  resultsList.innerHTML = `<div class="empty-state">Embedding query and searching ${provider}...</div>`;
 
   try {
     const res = await fetch(API.search, {
@@ -184,7 +184,7 @@ fileInput.addEventListener("change", () => {
 
 async function uploadFile(file) {
   uploadStatus.classList.remove("is-error");
-  uploadStatus.textContent = `Uploading ${file.name}…`;
+  uploadStatus.textContent = `Uploading ${file.name}...`;
 
   const formData = new FormData();
   formData.append("file", file);
@@ -214,7 +214,7 @@ async function loadDocuments() {
     const data = await res.json();
 
     if (data.documents.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" class="empty-row">No documents yet — upload one above.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-row">No documents yet - upload one above.</td></tr>`;
       return;
     }
 
@@ -263,7 +263,7 @@ compareForm.addEventListener("submit", async (e) => {
   const query = document.getElementById("compareInput").value.trim();
   if (!query) return;
 
-  compareGrid.innerHTML = `<div class="empty-state">Querying Chroma, Pinecone, and Qdrant…</div>`;
+  compareGrid.innerHTML = `<div class="empty-state">Querying Chroma, Pinecone, and Qdrant...</div>`;
 
   try {
     const res = await fetch(API.compare, {
@@ -376,7 +376,7 @@ function escapeHtml(str) {
 }
 
 function truncate(str, len) {
-  return str.length > len ? str.slice(0, len) + "…" : str;
+  return str.length > len ? str.slice(0, len) + "..." : str;
 }
 
 function formatDate(isoString) {

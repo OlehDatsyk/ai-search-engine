@@ -48,28 +48,28 @@ The app implements a full **Retrieval-Augmented Generation (RAG)** pipeline:
  Document Upload
        |
        v
- Text Extraction        (document_processor.py)
+ Text Extraction (document_processor.py)
        |
        v
- Chunking                (chunking.py)
+ Chunking (chunking.py)
        |
        v
- Embedding Generation    (embeddings.py)
+ Embedding Generation (embeddings.py)
        |
        v
- Vector Database         (vector_store_chroma.py / _pinecone.py / _qdrant.py)
+ Vector Database (vector_store_chroma.py / _pinecone.py / _qdrant.py)
        |
        v
- Retriever               (search_engine.py)
+ Retriever (search_engine.py)
        |
        v
- Similarity Search       (vector_store_*.py -> similarity_search)
+ Similarity Search (vector_store_*.py -> similarity_search)
        |
        v
- LLM                     (embeddings.py -> generate_answer)
+ LLM (embeddings.py -> generate_answer)
        |
        v
- Final Response           (returned via main.py -> FastAPI JSON / stream)
+ Final Response (returned via main.py -> FastAPI JSON / stream)
 ```
 
 **Design pattern:** every vector database is implemented as an **adapter**
@@ -123,25 +123,25 @@ and `docs/` are separate folders.
 
 ```
 ai-search-engine/
-├── main.py                      FastAPI app & all HTTP routes
-├── config.py                    Environment-based settings
-├── logger.py                    Shared logging setup
-├── models.py                    Pydantic v2 schemas
-├── database.py                  SQLite persistence (documents, history)
-├── document_processor.py        PDF / TXT / MD text extraction
-├── chunking.py                  Text splitting for embeddings
-├── embeddings.py                OpenAI embeddings + chat completion
-├── search_engine.py             RAG pipeline orchestration
-├── vector_store_base.py         Adapter interface
-├── vector_store_chroma.py       Chroma adapter
-├── vector_store_pinecone.py     Pinecone adapter
-├── vector_store_qdrant.py       Qdrant adapter
-├── vector_store_factory.py      Picks the active adapter
+├── main.py FastAPI app & all HTTP routes
+├── config.py Environment-based settings
+├── logger.py Shared logging setup
+├── models.py Pydantic v2 schemas
+├── database.py SQLite persistence (documents, history)
+├── document_processor.py PDF / TXT / MD text extraction
+├── chunking.py Text splitting for embeddings
+├── embeddings.py OpenAI embeddings + chat completion
+├── search_engine.py RAG pipeline orchestration
+├── vector_store_base.py Adapter interface
+├── vector_store_chroma.py Chroma adapter
+├── vector_store_pinecone.py Pinecone adapter
+├── vector_store_qdrant.py Qdrant adapter
+├── vector_store_factory.py Picks the active adapter
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
-├── Start App.bat                 Windows startup script
-├── Start App (Mac).command       macOS startup script
+├── Start App.bat Windows startup script
+├── Start App (Mac).command macOS startup script
 ├── static/
 │   ├── style.css
 │   └── app.js
@@ -151,7 +151,7 @@ ai-search-engine/
 │   ├── test_chunking.py
 │   └── test_document_processor.py
 └── docs/
-    └── screenshots/              (placeholders - see below)
+    └── screenshots/ (placeholders - see below)
 ```
 
 ## Installation
