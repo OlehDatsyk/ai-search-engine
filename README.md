@@ -1,5 +1,9 @@
 # AI Search Engine
 
+> **Live demo:** [ai-search-engine-cx7u.onrender.com](https://ai-search-engine-cx7u.onrender.com) · **Repository:** [OlehDatsyk/ai-search-engine](https://github.com/OlehDatsyk/ai-search-engine)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A production-ready semantic search engine built with FastAPI, the OpenAI API, and
 your choice of three vector databases - **Chroma**, **Pinecone**, and **Qdrant**.
 Upload PDF, TXT, or Markdown documents; the app extracts, chunks, and embeds
