@@ -58,3 +58,34 @@ def test_upload_rejects_unsupported_file_type(client):
         files={"file": ("tool.exe", b"MZ", "application/octet-stream")},
     )
     assert response.status_code == 400
+
+
+MISSING_KEY = "OPENAI_API_KEY is not configured"
+
+
+def test_search_without_api_key_returns_clear_503(client):
+    response = client.post("/api/search", json={"query": "vector databases"})
+    assert response.status_code == 503
+    assert MISSING_KEY in response.json()["detail"]
+
+
+def test_streaming_search_without_api_key_returns_clear_503(client):
+    response = client.post("/api/search/stream", json={"query": "vector databases"})
+    assert response.status_code == 503
+    assert MISSING_KEY in response.json()["detail"]
+
+
+def test_compare_without_api_key_returns_clear_503(client):
+    response = client.post("/api/compare", json={"query": "vector databases"})
+    assert response.status_code == 503
+    assert MISSING_KEY in response.json()["detail"]
+
+
+def test_upload_without_api_key_returns_503_and_records_nothing(client):
+    response = client.post(
+        "/api/documents/upload",
+        files={"file": ("notes.txt", b"Semantic search compares meaning.", "text/plain")},
+    )
+    assert response.status_code == 503
+    assert MISSING_KEY in response.json()["detail"]
+    assert client.get("/api/documents").json()["total"] == 0
