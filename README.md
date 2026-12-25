@@ -317,3 +317,7 @@ runs Python:
 
 Built as a learning-oriented reference implementation of RAG and
 multi-provider vector search. Contributions and issues are welcome.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
