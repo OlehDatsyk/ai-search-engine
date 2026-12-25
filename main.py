@@ -18,12 +18,13 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.requests import Request
 
 import document_processor
+import embeddings
 import search_engine
 from config import settings
 from database import db
@@ -62,6 +63,12 @@ app.add_middleware(
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
+
+
+@app.exception_handler(embeddings.MissingAPIKeyError)
+async def missing_api_key_handler(_request: Request, exc: embeddings.MissingAPIKeyError) -> JSONResponse:
+    """Report a missing OpenAI key as a clear 503 instead of an opaque 500."""
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 
 
 @app.on_event("startup")
@@ -179,6 +186,8 @@ async def search(request: SearchRequest) -> SearchResponse:
             metadata_filter=request.metadata_filter,
             generate_answer=request.generate_answer,
         )
+    except embeddings.MissingAPIKeyError:
+        raise
     except Exception as exc:  # noqa: BLE001
         logger.exception("Search failed")
         raise HTTPException(status_code=500, detail=f"Search failed: {exc}") from exc

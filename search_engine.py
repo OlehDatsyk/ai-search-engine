@@ -57,6 +57,9 @@ def index_document(
     Steps: extract text -> chunk -> embed -> upsert into vector store.
     """
     provider = provider or settings.VECTOR_DB_PROVIDER
+    # Fail fast, before a document record is created, when no API key is set.
+    embeddings.get_client()
+
     document_id = uuid.uuid4().hex
     file_type = filename.rsplit(".", 1)[-1].lower() if "." in filename else "unknown"
 

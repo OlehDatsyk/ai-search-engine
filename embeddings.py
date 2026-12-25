@@ -26,16 +26,30 @@ logger = get_logger(__name__)
 
 _client: OpenAI | None = None
 
+MISSING_API_KEY_MESSAGE = (
+    "OPENAI_API_KEY is not configured. Add it to your .env file and restart the server."
+)
+
+
+class MissingAPIKeyError(RuntimeError):
+    """Raised when an OpenAI call is attempted without an API key configured."""
+
+    def __init__(self) -> None:
+        super().__init__(MISSING_API_KEY_MESSAGE)
+
 
 def get_client() -> OpenAI:
-    """Return a lazily-instantiated, shared OpenAI client."""
+    """Return a lazily-instantiated, shared OpenAI client.
+
+    Raises:
+        MissingAPIKeyError: if ``OPENAI_API_KEY`` is empty. Without this
+            check the SDK sends an empty ``Bearer`` header and the caller
+            only sees an opaque "Connection error".
+    """
     global _client
+    if not settings.OPENAI_API_KEY:
+        raise MissingAPIKeyError()
     if _client is None:
-        if not settings.OPENAI_API_KEY:
-            logger.warning(
-                "OPENAI_API_KEY is not set. Embedding and chat calls will fail "
-                "until it is configured in your .env file."
-            )
         _client = OpenAI(api_key=settings.OPENAI_API_KEY)
     return _client
 
