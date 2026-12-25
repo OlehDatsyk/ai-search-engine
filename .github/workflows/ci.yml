@@ -32,3 +32,16 @@ jobs:
 
       - name: Run tests
         run: pytest
+
+      - name: Audit dependencies for known vulnerabilities
+        # No fixed release exists yet for these, so they are ignored until one ships:
+        # - chromadb CVE-2026-45830/45831/45833: authorization flaws in the Chroma
+        #   *server*; this app only uses the embedded PersistentClient.
+        # - orjson CVE-2026-111182/111186/111189/120506: pulled in by chromadb;
+        #   the app never calls orjson directly.
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements-dev.txt \
+            --ignore-vuln CVE-2026-45830 --ignore-vuln CVE-2026-45831 --ignore-vuln CVE-2026-45833 \
+            --ignore-vuln CVE-2026-111182 --ignore-vuln CVE-2026-111186 \
+            --ignore-vuln CVE-2026-111189 --ignore-vuln CVE-2026-120506
