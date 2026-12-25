@@ -12,7 +12,7 @@ deployments that need to scale beyond a single machine.
 from __future__ import annotations
 
 import time
-from typing import Any, Optional
+from typing import Any
 
 from pinecone import Pinecone, ServerlessSpec
 
@@ -75,7 +75,7 @@ class PineconeVectorStore(VectorStoreAdapter):
                     "text": chunk.text,
                 },
             }
-            for chunk, embedding in zip(chunks, embeddings)
+            for chunk, embedding in zip(chunks, embeddings, strict=True)
         ]
 
         # Pinecone recommends batching upserts in groups of ~100.
@@ -89,7 +89,7 @@ class PineconeVectorStore(VectorStoreAdapter):
         self,
         query_embedding: list[float],
         top_k: int = 5,
-        metadata_filter: Optional[dict[str, Any]] = None,
+        metadata_filter: dict[str, Any] | None = None,
     ) -> list[SearchResultItem]:
         response = self._index.query(
             vector=query_embedding,
@@ -130,9 +130,7 @@ def _flatten_metadata(metadata: dict[str, Any]) -> dict[str, Any]:
     """Pinecone metadata values must be str, number, bool, or list of str."""
     flat: dict[str, Any] = {}
     for key, value in metadata.items():
-        if isinstance(value, (str, int, float, bool)):
-            flat[key] = value
-        elif isinstance(value, list) and all(isinstance(v, str) for v in value):
+        if isinstance(value, (str, int, float, bool)) or isinstance(value, list) and all(isinstance(v, str) for v in value):
             flat[key] = value
         else:
             flat[key] = str(value)

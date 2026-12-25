@@ -218,10 +218,9 @@ async def search_stream(request: SearchRequest):
     )
 
     def token_stream():
-        for token in search_engine.generate_answer_stream(
+        yield from search_engine.generate_answer_stream(
             query=request.query, context_chunks=[r.text for r in results]
-        ):
-            yield token
+        )
 
     return StreamingResponse(token_stream(), media_type="text/plain")
 

@@ -92,5 +92,5 @@ def _extract_pdf(file_path: str) -> str:
 
 
 def _extract_plain_text(file_path: str) -> str:
-    with open(file_path, "r", encoding="utf-8", errors="replace") as f:
+    with open(file_path, encoding="utf-8", errors="replace") as f:
         return f.read()

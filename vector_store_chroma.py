@@ -11,7 +11,7 @@ development and demos, since it requires no API keys or network access.
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
@@ -61,7 +61,7 @@ class ChromaVectorStore(VectorStoreAdapter):
         self,
         query_embedding: list[float],
         top_k: int = 5,
-        metadata_filter: Optional[dict[str, Any]] = None,
+        metadata_filter: dict[str, Any] | None = None,
     ) -> list[SearchResultItem]:
         where = metadata_filter if metadata_filter else None
 
@@ -77,7 +77,7 @@ class ChromaVectorStore(VectorStoreAdapter):
         metadatas = results.get("metadatas", [[]])[0]
         distances = results.get("distances", [[]])[0]
 
-        for chunk_id, text, metadata, distance in zip(ids, documents, metadatas, distances):
+        for chunk_id, text, metadata, distance in zip(ids, documents, metadatas, distances, strict=False):
             # Chroma returns cosine *distance*; convert to a similarity score in [0, 1].
             score = max(0.0, 1.0 - distance)
             items.append(

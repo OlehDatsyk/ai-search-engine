@@ -247,12 +247,13 @@ Then open **http://127.0.0.1:8000** in your browser.
 
 ```bash
 pip install -r requirements-dev.txt
+ruff check .
 pytest
 ```
 
 The tests cover text chunking and document extraction and run offline (no
-API key or vector database needed). GitHub Actions runs them on every push
-and pull request to `main`.
+API key or vector database needed). GitHub Actions runs the linter and the tests on
+every push and pull request to `main`.
 
 ## Examples
 
@@ -324,7 +325,6 @@ runs Python:
 - Reranking retrieved chunks with a cross-encoder before generation.
 - BM25 keyword search fused with vector search for true hybrid retrieval.
 - Background job queue for large-file indexing instead of synchronous upload.
-- Linting (ruff) in CI alongside the tests.
 
 ---
 

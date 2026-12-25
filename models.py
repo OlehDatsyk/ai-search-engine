@@ -12,10 +12,9 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Any, Optional
+from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
-
 
 # ----------------------------------------------------------------------
 # Enums
@@ -68,8 +67,8 @@ class DocumentRecord(BaseModel):
     chunk_count: int = 0
     vector_db_provider: str
     uploaded_at: datetime
-    indexed_at: Optional[datetime] = None
-    error_message: Optional[str] = None
+    indexed_at: datetime | None = None
+    error_message: str | None = None
 
 
 class SearchResultItem(BaseModel):
@@ -92,8 +91,8 @@ class SearchRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=2000)
     mode: SearchMode = SearchMode.SEMANTIC
     top_k: int = Field(default=5, ge=1, le=50)
-    provider: Optional[VectorDBProvider] = None
-    metadata_filter: Optional[dict[str, Any]] = None
+    provider: VectorDBProvider | None = None
+    metadata_filter: dict[str, Any] | None = None
     generate_answer: bool = True
 
     @field_validator("query")
@@ -140,7 +139,7 @@ class SearchResponse(BaseModel):
     mode: SearchMode
     provider: str
     results: list[SearchResultItem]
-    answer: Optional[str] = None
+    answer: str | None = None
     latency_ms: float
 
 
@@ -148,7 +147,7 @@ class CompareResultGroup(BaseModel):
     provider: str
     results: list[SearchResultItem]
     latency_ms: float
-    error: Optional[str] = None
+    error: str | None = None
 
 
 class CompareResponse(BaseModel):

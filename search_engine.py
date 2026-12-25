@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import time
 import uuid
-from datetime import datetime, timezone
-from typing import Any, Optional
+from datetime import UTC, datetime
+from typing import Any
 
 import chunking
 import document_processor
@@ -50,7 +50,7 @@ def index_document(
     file_path: str,
     filename: str,
     file_size_bytes: int,
-    provider: Optional[str] = None,
+    provider: str | None = None,
 ) -> DocumentRecord:
     """Run a file through the full indexing pipeline and persist metadata.
 
@@ -71,7 +71,7 @@ def index_document(
         status=DocumentStatus.PROCESSING,
         chunk_count=0,
         vector_db_provider=provider,
-        uploaded_at=datetime.now(timezone.utc),
+        uploaded_at=datetime.now(UTC),
     )
     db.create_document(record)
 
@@ -139,10 +139,10 @@ def search(
     query: str,
     mode: SearchMode = SearchMode.SEMANTIC,
     top_k: int = 5,
-    provider: Optional[str] = None,
-    metadata_filter: Optional[dict[str, Any]] = None,
+    provider: str | None = None,
+    metadata_filter: dict[str, Any] | None = None,
     generate_answer: bool = True,
-) -> tuple[list[SearchResultItem], Optional[str], float]:
+) -> tuple[list[SearchResultItem], str | None, float]:
     """Run the retrieval (and optional generation) steps of the pipeline.
 
     Returns:
@@ -170,7 +170,7 @@ def search(
     )
 
     # 7. LLM (Final Response)
-    answer: Optional[str] = None
+    answer: str | None = None
     if generate_answer:
         answer = embeddings.generate_answer(
             query=query, context_chunks=[r.text for r in results]

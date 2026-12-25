@@ -16,10 +16,11 @@ is only the lightweight "system of record" for metadata.
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterator, Optional
+from typing import Any
 
 from config import settings
 from logger import get_logger
@@ -58,7 +59,7 @@ CREATE INDEX IF NOT EXISTS idx_history_created_at ON search_history(created_at);
 class Database:
     """Thin wrapper around a single SQLite database file."""
 
-    def __init__(self, db_path: Optional[str] = None) -> None:
+    def __init__(self, db_path: str | None = None) -> None:
         self.db_path = db_path or settings.SQLITE_DB_PATH
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self._initialize_schema()
@@ -114,11 +115,11 @@ class Database:
         self,
         document_id: str,
         status: DocumentStatus,
-        chunk_count: Optional[int] = None,
-        error_message: Optional[str] = None,
+        chunk_count: int | None = None,
+        error_message: str | None = None,
     ) -> None:
         indexed_at = (
-            datetime.now(timezone.utc).isoformat()
+            datetime.now(UTC).isoformat()
             if status == DocumentStatus.INDEXED
             else None
         )
@@ -135,7 +136,7 @@ class Database:
                 (status.value, chunk_count, error_message, indexed_at, document_id),
             )
 
-    def get_document(self, document_id: str) -> Optional[DocumentRecord]:
+    def get_document(self, document_id: str) -> DocumentRecord | None:
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT * FROM documents WHERE document_id = ?", (document_id,)
@@ -191,7 +192,7 @@ class Database:
                     mode,
                     provider,
                     result_count,
-                    datetime.now(timezone.utc).isoformat(),
+                    datetime.now(UTC).isoformat(),
                 ),
             )
 
