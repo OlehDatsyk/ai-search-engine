@@ -7,6 +7,9 @@ python-multipart==0.0.37
 openai==1.59.6
 langchain-text-splitters==1.2.0
 chromadb==0.5.23
+# chromadb 0.5.x calls posthog.capture(id, event, props); posthog 6+ changed that
+# signature, so every Chroma call logged "Failed to send telemetry event".
+posthog==5.4.0
 pinecone==5.4.2
 qdrant-client==1.12.2
 pypdf==7.2.0
