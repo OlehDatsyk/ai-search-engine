@@ -1,5 +1,7 @@
 # AI Search Engine
 
+[![CI](https://github.com/OlehDatsyk/ai-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/OlehDatsyk/ai-search-engine/actions/workflows/ci.yml)
+
 > **Live demo:** [ai-search-engine-cx7u.onrender.com](https://ai-search-engine-cx7u.onrender.com) · **Repository:** [OlehDatsyk/ai-search-engine](https://github.com/OlehDatsyk/ai-search-engine)
 >
 > Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
@@ -241,6 +243,17 @@ uvicorn main:app --reload
 
 Then open **http://127.0.0.1:8000** in your browser.
 
+**Running the tests:**
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests cover text chunking and document extraction and run offline (no
+API key or vector database needed). GitHub Actions runs them on every push
+and pull request to `main`.
+
 ## Examples
 
 **Upload a document** - go to the *Documents* tab, drop in a PDF/TXT/MD
@@ -311,7 +324,7 @@ runs Python:
 - Reranking retrieved chunks with a cross-encoder before generation.
 - BM25 keyword search fused with vector search for true hybrid retrieval.
 - Background job queue for large-file indexing instead of synchronous upload.
-- Automated CI (lint + tests) via GitHub Actions.
+- Linting (ruff) in CI alongside the tests.
 
 ---
 
