@@ -1,0 +1,11 @@
+# Lint configuration (https://docs.astral.sh/ruff/). CI runs `ruff check .`.
+line-length = 100
+target-version = "py312"
+extend-exclude = ["venv", ".venv", ".v*"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# E501: long lines are left to judgement (prompts, log messages).
+# B008: FastAPI's File(...)/Depends(...) defaults are the intended pattern.
+# UP042: `class X(str, Enum)` -> StrEnum changes str(member), so it is not auto-applied.
+ignore = ["E501", "B008", "UP042"]

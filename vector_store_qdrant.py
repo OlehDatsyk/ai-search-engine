@@ -13,7 +13,7 @@ single query.
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
@@ -76,7 +76,7 @@ class QdrantVectorStore(VectorStoreAdapter):
                     "text": chunk.text,
                 },
             )
-            for chunk, embedding in zip(chunks, embeddings)
+            for chunk, embedding in zip(chunks, embeddings, strict=True)
         ]
 
         self._client.upsert(collection_name=self._collection_name, points=points)
@@ -86,7 +86,7 @@ class QdrantVectorStore(VectorStoreAdapter):
         self,
         query_embedding: list[float],
         top_k: int = 5,
-        metadata_filter: Optional[dict[str, Any]] = None,
+        metadata_filter: dict[str, Any] | None = None,
     ) -> list[SearchResultItem]:
         qdrant_filter = _build_filter(metadata_filter)
 
@@ -131,7 +131,7 @@ class QdrantVectorStore(VectorStoreAdapter):
             return False
 
 
-def _build_filter(metadata_filter: Optional[dict[str, Any]]) -> Optional[Filter]:
+def _build_filter(metadata_filter: dict[str, Any] | None) -> Filter | None:
     if not metadata_filter:
         return None
     conditions = [

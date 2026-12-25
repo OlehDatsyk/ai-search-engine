@@ -23,7 +23,7 @@ is a one-line configuration change (``VECTOR_DB_PROVIDER`` in ``.env``).
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Optional
+from typing import Any
 
 from models import DocumentChunk, SearchResultItem
 
@@ -45,7 +45,7 @@ class VectorStoreAdapter(ABC):
         self,
         query_embedding: list[float],
         top_k: int = 5,
-        metadata_filter: Optional[dict[str, Any]] = None,
+        metadata_filter: dict[str, Any] | None = None,
     ) -> list[SearchResultItem]:
         """Return the ``top_k`` chunks most similar to ``query_embedding``.
 

@@ -1,7 +1,6 @@
 """Unit tests for document_processor.py"""
 
 import sys
-import tempfile
 from pathlib import Path
 
 import pytest
